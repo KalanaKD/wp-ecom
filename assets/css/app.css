@@ -1,0 +1,304 @@
+/*
+ * Chrisentia Solutions – Custom Styles
+ * All custom CSS (Tailwind CDN handles utility classes separately)
+ */
+
+/* ---------------------------------------------------------------
+ * Selection colour (can't be a Tailwind body class)
+ * ------------------------------------------------------------ */
+::selection {
+    background-color: #ff5f03; /* primary-container */
+    color: #ffffff;
+}
+
+/* ---------------------------------------------------------------
+ * Kinetic / decorative
+ * ------------------------------------------------------------ */
+.glass-pill {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 0.5px solid rgba(255, 255, 255, 0.2);
+}
+
+.kinetic-rotate {
+    animation: slow-rotate 12s linear infinite;
+}
+
+@keyframes slow-rotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* ---------------------------------------------------------------
+ * Text-roll hover button
+ * ------------------------------------------------------------ */
+.text-roll-container {
+    overflow: hidden;
+    height: 1.5em;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.text-roll {
+    display: flex;
+    flex-direction: column;
+    transition: transform 500ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+button:hover .text-roll {
+    transform: translateY(-50%);
+}
+
+/* ---------------------------------------------------------------
+ * Axion card hover
+ * ------------------------------------------------------------ */
+.axion-card {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.axion-card:hover {
+    transform: scale(1.02) translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+.axion-card:hover .expand-circle {
+    transform: scale(25);
+    opacity: 1;
+}
+
+/* ---------------------------------------------------------------
+ * General bezier transition utility
+ * ------------------------------------------------------------ */
+.bezier-transition {
+    transition: all 500ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ---------------------------------------------------------------
+ * Scroll Reveal
+ * ------------------------------------------------------------ */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------------------------------------------------------------
+ * Marquee Animation
+ * ------------------------------------------------------------ */
+@keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.marquee-content {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+}
+
+/* ---------------------------------------------------------------
+ * Scroll Progress Bar
+ * ------------------------------------------------------------ */
+#scroll-progress {
+    transform-origin: 0% 50%;
+    transition: transform 0.1s ease-out;
+}
+
+/* ---------------------------------------------------------------
+ * Nav Morph on scroll
+ * ------------------------------------------------------------ */
+nav.scrolled {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(24px);
+}
+
+/* ---------------------------------------------------------------
+ * Field card (domain cards expand state – kept for future use)
+ * ------------------------------------------------------------ */
+.field-card.is-expanded .card-title-only {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.field-card.is-expanded .card-description {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.card-title-only {
+    transition: opacity 0.3s ease;
+}
+
+/* ---------------------------------------------------------------
+ * Mobile Nav Drawer
+ * ------------------------------------------------------------ */
+#mobile-nav-panel {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.3s ease;
+}
+
+#mobile-nav-panel.open {
+    max-height: 400px;
+    opacity: 1;
+}
+
+#mobile-menu-btn .bar {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+#mobile-menu-btn.open .bar-top {
+    transform: translateY(6px) rotate(45deg);
+}
+
+#mobile-menu-btn.open .bar-mid {
+    opacity: 0;
+}
+
+#mobile-menu-btn.open .bar-bottom {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ---------------------------------------------------------------
+ * How-it-works connector line
+ * ------------------------------------------------------------ */
+@media (min-width: 1024px) {
+    .step-connector {
+        left: calc(16.67% + 2.5rem);
+        right: calc(16.67% + 2.5rem);
+    }
+}
+
+/* ---------------------------------------------------------------
+ * Testimonial Carousel – responsive slide widths
+ * ------------------------------------------------------------ */
+.testimonial-slide {
+    width: calc(100% - 0px);
+}
+
+@media (min-width: 640px) {
+    .testimonial-slide {
+        width: calc((100% - 16px) / 2);
+    }
+}
+
+@media (min-width: 1024px) {
+    .testimonial-slide {
+        width: calc((100% - 32px) / 3);
+    }
+}
+
+/* ---------------------------------------------------------------
+ * Fluid headline scaling for very small phones
+ * ------------------------------------------------------------ */
+@media (max-width: 380px) {
+    h1.font-h1 { font-size: 32px !important; }
+    h2.font-h2 { font-size: 30px !important; }
+}
+
+/* ---------------------------------------------------------------
+ * Project Carousel – Overlapped 3-UP Peek View
+ * ------------------------------------------------------------ */
+#carouselWrapper {
+    perspective: 1200px;
+    position: relative;
+    overflow: visible;
+}
+
+.project-card-overlay {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    will-change: transform, z-index, opacity;
+    transform-style: preserve-3d;
+    display: block;
+    transition:
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity   0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.7s ease;
+}
+
+.project-card-overlay:hover {
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+}
+
+.project-card-overlay.is-peek .peek-hover-shade {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.project-card-overlay.is-peek:hover .peek-hover-shade {
+    opacity: 1;
+}
+
+.project-card-overlay .card-title {
+    transition: opacity 0.3s ease;
+}
+
+.project-card-overlay .card-description {
+    transition: opacity 0.3s ease;
+}
+
+.project-card-overlay.show-description .card-title {
+    opacity: 0;
+}
+
+.project-card-overlay.show-description .card-description {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Mobile: single full-width card, no peeks */
+@media (max-width: 768px) {
+    #carouselWrapper {
+        height: 320px !important;
+        overflow: hidden;
+    }
+
+    .project-card-overlay {
+        width: 100% !important;
+    }
+
+    .project-card-overlay.is-peek {
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+}
+
+/* ---------------------------------------------------------------
+ * Reduced-motion overrides
+ * ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+    .project-card-overlay {
+        transition: none !important;
+    }
+
+    .reveal {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .marquee-content {
+        animation: none !important;
+    }
+
+    .kinetic-rotate {
+        animation: none !important;
+    }
+}
